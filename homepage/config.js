@@ -37,9 +37,9 @@ window.SITE_CONFIG = {
 
   links: [
     {
-      title: "memos",
-      desc: "记录与思考",
-      url: "https://memos.dxytoll.top",
+      title: "famlin",
+      desc: "家庭",
+      url: "https://famlin.dxytoll.top",
       icon: "write",
     },
     {
@@ -51,7 +51,7 @@ window.SITE_CONFIG = {
     {
       title: "宝塔",
       desc: "主站服务器配置",
-      url: "https://bt.dxytoll.top",
+      url: "https://bt.dxytoll.top/3c74c113",
       icon: "box",
     },
     {

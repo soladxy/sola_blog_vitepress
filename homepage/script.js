@@ -117,4 +117,21 @@
     a.querySelector(".link-desc").textContent = item.desc || "";
     container.appendChild(a);
   });
+
+  // 常用链接默认隐藏，连续点击头像 5 次后显示。
+  container.classList.add("is-hidden");
+  container.style.display = "none";
+  const avatarTrigger = avatarEl && (avatarEl.closest(".avatar-wrap") || avatarEl);
+  if (avatarTrigger) {
+    avatarTrigger.style.cursor = "pointer";
+    let clickCount = 0;
+    avatarTrigger.addEventListener("click", () => {
+      clickCount += 1;
+      if (clickCount >= 5) {
+        container.style.display = "";
+        container.classList.remove("is-hidden");
+        container.classList.add("is-revealed");
+      }
+    });
+  }
 })();
