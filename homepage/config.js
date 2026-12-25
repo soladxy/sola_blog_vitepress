@@ -8,7 +8,7 @@ window.SITE_CONFIG = {
   // 图片配置：可以写本地相对路径（如 assets/avatar.svg），也可以写完整网址。
   images: {
     avatar: "assets/avatar.jpg", // 头像
-    favicon: "assets/avatar.jpg", // 浏览器标签页图标；留空则使用头像
+    favicon: "assets/favicon.png", // 浏览器标签页图标；留空则使用头像
     background: "assets/20261220-171940.jpg", // 页面背景图；留空则只使用默认渐变背景
     // 背景蒙版：压在背景图上、文字下方，用来保证换图后文字依然清晰。
     // 可填颜色（如 "rgba(240,245,253,0.6)"）或 CSS 渐变；填 "none" 可关闭蒙版。

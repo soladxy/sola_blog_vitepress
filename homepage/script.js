@@ -28,6 +28,9 @@
     if (types[ext]) faviconEl.type = types[ext];
   }
 
+  const appleTouchIconEl = $("apple-touch-icon");
+  if (appleTouchIconEl) appleTouchIconEl.href = images.appleTouchIcon || images.favicon || avatar;
+
   if (images.background) {
     document.documentElement.style.setProperty("--bg-image", `url("${images.background}")`);
   }
