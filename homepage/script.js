@@ -121,20 +121,44 @@
     container.appendChild(a);
   });
 
-  // 常用链接默认隐藏，连续点击头像 5 次后显示。
+  // 常用链接默认隐藏，长按头像约 1 秒后显示（避免移动端连点触发缩放）。
   container.classList.add("is-hidden");
   container.style.display = "none";
   const avatarTrigger = avatarEl && (avatarEl.closest(".avatar-wrap") || avatarEl);
   if (avatarTrigger) {
     avatarTrigger.style.cursor = "pointer";
-    let clickCount = 0;
-    avatarTrigger.addEventListener("click", () => {
-      clickCount += 1;
-      if (clickCount >= 5) {
-        container.style.display = "";
-        container.classList.remove("is-hidden");
-        container.classList.add("is-revealed");
+    avatarTrigger.style.touchAction = "manipulation";
+    let pressTimer = null;
+    let startX = 0;
+    let startY = 0;
+
+    const cancelPress = () => {
+      if (pressTimer) {
+        clearTimeout(pressTimer);
+        pressTimer = null;
       }
+    };
+    const revealLinks = () => {
+      cancelPress();
+      container.style.display = "";
+      container.classList.remove("is-hidden");
+      container.classList.add("is-revealed");
+    };
+
+    avatarTrigger.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      cancelPress();
+      startX = event.clientX;
+      startY = event.clientY;
+      pressTimer = setTimeout(revealLinks, 900);
     });
+    avatarTrigger.addEventListener("pointermove", (event) => {
+      if (!pressTimer) return;
+      if (Math.hypot(event.clientX - startX, event.clientY - startY) > 10) cancelPress();
+    });
+    avatarTrigger.addEventListener("pointerup", cancelPress);
+    avatarTrigger.addEventListener("pointercancel", cancelPress);
+    avatarTrigger.addEventListener("pointerleave", cancelPress);
+    avatarTrigger.addEventListener("contextmenu", (event) => event.preventDefault());
   }
 })();

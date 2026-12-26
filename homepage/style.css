@@ -47,8 +47,12 @@ body::after {
   border: 1px solid rgba(255,255,255,.9); border-radius: 50%;
   background: rgba(255,255,255,.35);
   box-shadow: 0 10px 35px rgba(46,67,105,.12);
+  touch-action: manipulation;
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
 }
-.avatar { display:block; width:100%; height:100%; border-radius:50%; object-fit:cover; }
+.avatar { display:block; width:100%; height:100%; border-radius:50%; object-fit:cover; pointer-events:none; -webkit-user-drag:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
 .eyebrow { margin: 0 0 9px; font-size: 10px; letter-spacing: .28em; color: rgba(44,65,99,.55); }
 h1 { margin: 0; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.25; font-weight: 700; letter-spacing: -.045em; }
 h1 span { display: inline-block; }

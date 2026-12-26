@@ -69,7 +69,7 @@ window.SITE_CONFIG = {
     {
       title: "newsnow",
       desc: "新闻",
-      url: "https://newsnow.dxytoll.top",
+      url: "https://newsnow.busiyi.world",
       icon: "news",
     },
   ],
