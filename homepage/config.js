@@ -72,5 +72,11 @@ window.SITE_CONFIG = {
       url: "https://newsnow.busiyi.world",
       icon: "news",
     },
+    {
+      title: "windmill",
+      desc: "工作流自动化",
+      url: "https://windmill.dxytoll.top",
+      icon: "box",
+    },
   ],
 };
