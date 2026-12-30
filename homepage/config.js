@@ -57,7 +57,7 @@ window.SITE_CONFIG = {
     {
       title: "uptime kuma",
       desc: "监控",
-      url: "https://uptime-kuma.dxytoll.top",
+      url: "https://uptime-kuma.dxytoll.top/status/dxytoll",
       icon: "link",
     },
     {
